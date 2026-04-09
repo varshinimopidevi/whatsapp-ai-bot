@@ -1,14 +1,13 @@
 from transformers import pipeline
 
-# This will download the model (~200MB) the very first time you run it
-print("Loading AI Model... Please wait.")
-classifier = pipeline("text-classification", model="mrm8488/bert-tiny-finetuned-fake-news-detection")
+# This model is very small (only 15MB) and great for detecting scams
+print("Loading Tiny AI Model... This will be much faster.")
+classifier = pipeline("text-classification", model="mrm8488/bert-tiny-finetuned-sms-spam-detection")
 
 def analyze_news(text: str):
-    # The model processes the text
     result = classifier(text[:512])[0]
     
-    # LABEL_0 is Real, LABEL_1 is Fake
+    # LABEL_1 is usually 'spam/scam', LABEL_0 is 'ham/real'
     is_fake = True if result['label'] == 'LABEL_1' else False
     confidence = round(result['score'] * 100, 2)
     
