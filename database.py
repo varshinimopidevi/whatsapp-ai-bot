@@ -1,13 +1,19 @@
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
+from dotenv import load_dotenv
 from datetime import datetime
+
+load_dotenv()
 
 class Database:
     def __init__(self):
-        # We are putting the link directly here to fix the localhost error
-        self.url = "mongodb+srv://varshinimopidevi:%40Varshi04..@cluster0.k92xtzu.mongodb.net/?retryWrites=true&w=majority&tlsAllowInvalidCertificates=true"
+        # Professional way: Get the link from an environment variable
+        self.url = os.getenv("MONGO_URL")
         
-        print("--- Attempting to connect to MongoDB Atlas ---")
+        if not self.url:
+            print("⚠️ WARNING: MONGO_URL not found. Using localhost (Local development only).")
+            self.url = "mongodb://localhost:27017"
+
         self.client = AsyncIOMotorClient(self.url)
         self.db = self.client.detector_db
         self.logs = self.db.scan_logs
@@ -20,8 +26,10 @@ class Database:
             "confidence": f"{score}%",
             "timestamp": datetime.now()
         }
-        # This will now save to the cloud instead of localhost
-        await self.logs.insert_one(document)
-        print("✅ Data successfully saved to MongoDB Atlas!")
+        try:
+            await self.logs.insert_one(document)
+            print("✅ Logged to MongoDB")
+        except Exception as e:
+            print(f"⚠️ Database Error: {e}")
 
 db = Database()
