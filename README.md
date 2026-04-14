@@ -8,7 +8,7 @@ An end-to-end AI solution developed to protect users from the rising wave of mis
 
 ## 🚀 Live Demo
 *Scan the Twilio Sandbox QR code and send a message!*
-**Live Webhook URL:** `https://your-render-link-here.onrender.com/whatsapp`
+**Live Webhook URL:** 
 
 ---
 
